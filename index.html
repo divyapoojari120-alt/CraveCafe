@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crave Cafe | Coffee & Desserts</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <a href="#home" class="logo">☕ Crave Cafe</a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="cart-btn" onclick="openCart()">
+        Cart (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">WELCOME TO CRAVE CAFE</p>
+        <h1>Life is Better with <span>Coffee & Desserts</span></h1>
+        <p>Enjoy delicious tiramisu, freshly brewed coffee
+        and sweet moments made just for you.</p>
+        <a href="#menu" class="main-btn">Explore Menu</a>
+    </div>
+
+    <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=900"
+             alt="Tiramisu dessert">
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories" id="categories">
+    <p class="tagline">WHAT WOULD YOU LIKE?</p>
+    <h2>Explore Categories</h2>
+
+    <div class="category-list">
+
+        <div class="category-card" onclick="filterMenu('desserts')">
+            🍰
+            <h3>Desserts</h3>
+        </div>
+
+        <div class="category-card" onclick="filterMenu('hot')">
+            ☕
+            <h3>Hot Coffee</h3>
+        </div>
+
+        <div class="category-card" onclick="filterMenu('cold')">
+            🥤
+            <h3>Cold Drinks</h3>
+        </div>
+
+        <div class="category-card" onclick="filterMenu('special')">
+            🍫
+            <h3>Special Treats</h3>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+    <p class="tagline">MADE FRESH FOR YOU</p>
+    <h2>Our Delicious Menu</h2>
+
+    <div class="food-list">
+
+       
+<!-- Chocolate Brownie -->
+<article class="food-card" data-category="desserts">
+    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500" alt="Chocolate Brownie">
+    <div class="food-info">
+        <h3>Chocolate Brownie</h3>
+        <p>Rich, fudgy brownie with chocolate flavour.</p>
+        <div class="food-bottom">
+            <strong>₹150</strong>
+            <button onclick="addToCart('Chocolate Brownie',150)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<!-- Red Velvet Cake -->
+<article class="food-card" data-category="desserts">
+    <img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=500" alt="Red Velvet Cake">
+    <div class="food-info">
+        <h3>Red Velvet Cake</h3>
+        <p>Soft red velvet layers with creamy frosting.</p>
+        <div class="food-bottom">
+            <strong>₹180</strong>
+            <button onclick="addToCart('Red Velvet Cake',180)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<!-- Blueberry Cheesecake -->
+<article class="food-card" data-category="desserts">
+    <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500" alt="Blueberry Cheesecake">
+    <div class="food-info">
+        <h3>Blueberry Cheesecake</h3>
+        <p>Creamy cheesecake topped with blueberries.</p>
+        <div class="food-bottom">
+            <strong>₹200</strong>
+            <button onclick="addToCart('Blueberry Cheesecake',200)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<!-- Chocolate Lava Cake -->
+<article class="food-card" data-category="desserts">
+    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500" alt="Chocolate Lava Cake">
+    <div class="food-info">
+        <h3>Chocolate Lava Cake</h3>
+        <p>Warm chocolate cake with a gooey centre.</p>
+        <div class="food-bottom">
+            <strong>₹170</strong>
+            <button onclick="addToCart('Chocolate Lava Cake',170)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<!-- Belgian Waffle -->
+<article class="food-card" data-category="desserts">
+    <img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=500" alt="Belgian Waffle">
+    <div class="food-info">
+        <h3>Belgian Waffle</h3>
+        <p>Crispy waffle served with sweet toppings.</p>
+        <div class="food-bottom">
+            <strong>₹160</strong>
+            <button onclick="addToCart('Belgian Waffle',160)">Add +</button>
+        </div>
+    </div>
+</article>
+
+
+        
+        
+<article class="food-card" data-category="hot">
+    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500" alt="Americano">
+    <div class="food-info">
+        <h3>Americano</h3>
+        <p>Rich espresso mixed with hot water.</p>
+        <div class="food-bottom">
+            <strong>₹100</strong>
+            <button onclick="addToCart('Americano',100)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<article class="food-card" data-category="hot">
+    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500" alt="Cafe Latte">
+    <div class="food-info">
+        <h3>Cafe Latte</h3>
+        <p>Smooth espresso with steamed milk.</p>
+        <div class="food-bottom">
+            <strong>₹140</strong>
+            <button onclick="addToCart('Cafe Latte',140)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<article class="food-card" data-category="hot">
+    <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=500" alt="Espresso">
+    <div class="food-info">
+        <h3>Espresso</h3>
+        <p>Strong and rich freshly brewed coffee.</p>
+        <div class="food-bottom">
+            <strong>₹90</strong>
+            <button onclick="addToCart('Espresso',90)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<article class="food-card" data-category="hot">
+    <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=500" alt="Hot Mocha">
+    <div class="food-info">
+        <h3>Hot Mocha</h3>
+        <p>Delicious coffee blended with chocolate.</p>
+        <div class="food-bottom">
+            <strong>₹160</strong>
+            <button onclick="addToCart('Hot Mocha',160)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<article class="food-card" data-category="hot">
+    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500" alt="Caramel Coffee">
+    <div class="food-info">
+        <h3>Caramel Coffee</h3>
+        <p>Hot coffee with sweet caramel flavour.</p>
+        <div class="food-bottom">
+            <strong>₹170</strong>
+            <button onclick="addToCart('Caramel Coffee',170)">Add +</button>
+        </div>
+    </div>
+</article>
+
+        
+
+       <article class="food-card" data-category="cold">
+    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500" alt="Iced Coffee">
+    <div class="food-info">
+        <h3>Iced Coffee</h3>
+        <p>Refreshing chilled coffee with milk.</p>
+        <div class="food-bottom">
+            <strong>₹130</strong>
+            <button onclick="addToCart('Iced Coffee',130)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<article class="food-card" data-category="cold">
+    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500" alt="Cold Brew">
+    <div class="food-info">
+        <h3>Cold Brew</h3>
+        <p>Smooth coffee brewed slowly in cold water.</p>
+        <div class="food-bottom">
+            <strong>₹150</strong>
+            <button onclick="addToCart('Cold Brew',150)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<article class="food-card" data-category="cold">
+    <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=500" alt="Iced Latte">
+    <div class="food-info">
+        <h3>Iced Latte</h3>
+        <p>Chilled espresso mixed with creamy milk.</p>
+        <div class="food-bottom">
+            <strong>₹160</strong>
+            <button onclick="addToCart('Iced Latte',160)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<article class="food-card" data-category="cold">
+    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500" alt="Chocolate Frappe">
+    <div class="food-info">
+        <h3>Chocolate Frappe</h3>
+        <p>Cold blended chocolate and coffee drink.</p>
+        <div class="food-bottom">
+            <strong>₹180</strong>
+            <button onclick="addToCart('Chocolate Frappe',180)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<article class="food-card" data-category="cold">
+    <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=500" alt="Vanilla Shake">
+    <div class="food-info">
+        <h3>Vanilla Shake</h3>
+        <p>Sweet and creamy vanilla milkshake.</p>
+        <div class="food-bottom">
+            <strong>₹140</strong>
+            <button onclick="addToCart('Vanilla Shake',140)">Add +</button>
+        </div>
+    </div>
+</article>
+        
+
+        <article class="food-card" data-category="special">
+    <img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=500" alt="Belgian Waffles">
+    <div class="food-info">
+        <h3>Belgian Waffles</h3>
+        <p>Crispy waffles served with chocolate sauce.</p>
+        <div class="food-bottom">
+            <strong>₹180</strong>
+            <button onclick="addToCart('Belgian Waffles',180)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<article class="food-card" data-category="special">
+    <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=500" alt="Chocolate Pancakes">
+    <div class="food-info">
+        <h3>Chocolate Pancakes</h3>
+        <p>Soft pancakes topped with chocolate syrup.</p>
+        <div class="food-bottom">
+            <strong>₹160</strong>
+            <button onclick="addToCart('Chocolate Pancakes',160)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<article class="food-card" data-category="special">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500" alt="Ice Cream Sundae">
+    <div class="food-info">
+        <h3>Ice Cream Sundae</h3>
+        <p>Delicious ice cream with chocolate toppings.</p>
+        <div class="food-bottom">
+            <strong>₹150</strong>
+            <button onclick="addToCart('Ice Cream Sundae',150)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<article class="food-card" data-category="special">
+    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500" alt="Cookie Sandwich">
+    <div class="food-info">
+        <h3>Cookie Sandwich</h3>
+        <p>Crunchy cookies filled with creamy filling.</p>
+        <div class="food-bottom">
+            <strong>₹120</strong>
+            <button onclick="addToCart('Cookie Sandwich',120)">Add +</button>
+        </div>
+    </div>
+</article>
+
+<article class="food-card" data-category="special">
+    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500" alt="Chocolate Donut">
+    <div class="food-info">
+        <h3>Chocolate Donut</h3>
+        <p>Soft donut covered with rich chocolate glaze.</p>
+        <div class="food-bottom">
+            <strong>₹100</strong>
+            <button onclick="addToCart('Chocolate Donut',100)">Add +</button>
+        </div>
+    </div>
+</article>
+
+
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+    <div>
+        <p class="tagline">OUR STORY</p>
+        <h2>A Little Coffee, A Lot of Happiness</h2>
+        <p>
+            Crave Cafe brings together coffee lovers and dessert
+            enthusiasts. Our goal is to make every visit special
+            with delicious flavours and warm experiences.
+        </p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+    <p class="tagline">GET IN TOUCH</p>
+    <h2>Contact Crave Cafe</h2>
+    <p>Have a question? We'd love to hear from you.</p>
+
+    <form onsubmit="sendMessage(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<!-- CART MODAL -->
+<div id="cart-modal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeCart()">✕</button>
+        <h2>Your Shopping Cart</h2>
+        <div id="cart-items"></div>
+        <h3>Total: ₹<span id="cart-total">0</span></h3>
+        <button onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- CHECKOUT -->
+<section id="checkout-section" class="checkout-section">
+    <h2>Checkout</h2>
+    <form onsubmit="placeOrder(event)">
+        <input id="customer-name" type="text" placeholder="Full Name" required>
+        <input id="customer-phone" type="tel" placeholder="Phone Number" required>
+        <textarea id="customer-address" placeholder="Delivery Address" required></textarea>
+        <button type="submit">Place Order</button>
+    </form>
+</section>
+
+<!-- ORDER CONFIRMATION -->
+<section id="order-success" class="success-section">
+    <h2>🎉 Order Placed Successfully!</h2>
+    <p>Thank you for choosing Crave Cafe.</p>
+    <a href="#home">Back to Home</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>☕ Crave Cafe</h2>
+    <p>Coffee, Desserts & Happiness.</p>
+    <p>© 2026 Crave Cafe. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
